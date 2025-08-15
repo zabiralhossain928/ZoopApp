@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
     <title>CallingApp</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -43,19 +43,10 @@
             align-items: center;
         }
 
-        ::-webkit-scrollbar {
-            width: 6px;
-        }
-        ::-webkit-scrollbar-track {
-            background: rgba(0,0,0,0.1);
-        }
-        ::-webkit-scrollbar-thumb {
-            background: rgba(0,0,0,0.2);
-            border-radius: 3px;
-        }
-        ::-webkit-scrollbar-thumb:hover {
-            background: rgba(0,0,0,0.3);
-        }
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-track { background: rgba(0,0,0,0.1); }
+        ::-webkit-scrollbar-thumb { background: rgba(0,0,0,0.2); border-radius: 3px; }
+        ::-webkit-scrollbar-thumb:hover { background: rgba(0,0,0,0.3); }
 
         #app-container {
             width: 100%;
@@ -80,10 +71,31 @@
             height: 100%;
             flex-direction: column;
             background-color: var(--wa-app-bg);
+            opacity: 0;
+            transition: opacity 0.3s ease;
         }
         .view.active, .modal.active {
             display: flex;
+            opacity: 1;
             z-index: 10;
+        }
+
+        /* Generic Icon Button */
+        .icon-btn {
+            background: none;
+            border: none;
+            cursor: pointer;
+            padding: 8px;
+            border-radius: 50%;
+            color: var(--wa-icon-color);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .icon-btn svg {
+            width: 24px;
+            height: 24px;
+            fill: currentColor;
         }
 
         /* Auth View */
@@ -98,142 +110,82 @@
             color: var(--wa-header-bg);
             margin-bottom: 2rem;
         }
-        .form-container {
-            width: 100%;
-        }
+        .form-container { width: 100%; }
         #signup-form { display: none; }
         .form-container input {
-            width: 100%;
-            padding: 12px;
-            margin-bottom: 1rem;
-            border: 1px solid var(--wa-border-color);
-            border-radius: 6px;
-            font-size: 1rem;
+            width: 100%; padding: 12px; margin-bottom: 1rem;
+            border: 1px solid var(--wa-border-color); border-radius: 6px; font-size: 1rem;
         }
         .form-container input:focus {
-            outline: none;
-            border-color: var(--wa-accent-blue);
+            outline: none; border-color: var(--wa-accent-blue);
             box-shadow: 0 0 0 2px rgba(52, 183, 241, 0.2);
         }
         .form-container button {
-            width: 100%;
-            padding: 12px;
-            background-color: var(--wa-button-color);
-            color: white;
-            border: none;
-            border-radius: 6px;
-            font-size: 1rem;
-            cursor: pointer;
-            margin-bottom: 1rem;
+            width: 100%; padding: 12px; background-color: var(--wa-button-color);
+            color: white; border: none; border-radius: 6px;
+            font-size: 1rem; cursor: pointer; margin-bottom: 1rem;
         }
-        .form-container a {
-            color: var(--wa-link-color);
-            cursor: pointer;
-            text-decoration: none;
-        }
+        .form-container a { color: var(--wa-link-color); cursor: pointer; text-decoration: none; }
         .error-message {
-            color: #e91e63;
-            font-size: 0.9rem;
-            margin-bottom: 1rem;
-            text-align: center;
-            min-height: 1rem;
+            color: #e91e63; font-size: 0.9rem; margin-bottom: 1rem;
+            text-align: center; min-height: 1rem;
         }
 
         /* Main View */
         #main-view { flex-direction: column; }
         .main-header {
-            background-color: var(--wa-header-bg);
-            color: var(--wa-icon-color);
-            padding-top: 10px;
+            background-color: var(--wa-header-bg); color: var(--wa-icon-color);
+            padding-top: 10px; box-shadow: 0 2px 4px var(--wa-shadow);
         }
         .header-top {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
+            display: flex; justify-content: space-between; align-items: center;
             padding: 0.5rem 1rem;
         }
-        .header-top h1 { font-size: 1.5rem; }
+        .header-top h1 { font-size: 1.5rem; font-weight: 500; }
+        .header-actions { display: flex; }
         .header-actions .icon-btn { margin-left: 1rem; }
-        .header-nav {
-            display: flex;
-            justify-content: space-around;
-            margin-top: 10px;
-        }
+        .header-nav { display: flex; justify-content: space-around; margin-top: 10px; }
         .nav-tab {
-            flex: 1;
-            text-align: center;
-            padding: 0.8rem 0;
-            color: var(--wa-icon-color);
-            opacity: 0.8;
-            cursor: pointer;
-            position: relative;
-            font-weight: 500;
+            flex: 1; text-align: center; padding: 0.8rem 0;
+            color: var(--wa-icon-color); opacity: 0.8;
+            cursor: pointer; position: relative; font-weight: 500;
+            border-bottom: 3px solid transparent;
         }
         .nav-tab.active {
-            opacity: 1;
-            border-bottom: 3px solid var(--wa-active-tab-indicator);
+            opacity: 1; border-bottom-color: var(--wa-active-tab-indicator);
             color: var(--wa-active-tab-indicator);
         }
         .badge {
-            position: absolute;
-            top: 5px;
-            right: 15px;
-            background-color: #25d366;
-            color: white;
-            border-radius: 50%;
-            width: 20px;
-            height: 20px;
-            font-size: 0.75rem;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            font-weight: bold;
+            position: absolute; top: 5px; right: 15px; background-color: #25d366;
+            color: white; border-radius: 50%; width: 20px; height: 20px;
+            font-size: 0.75rem; display: none; justify-content: center;
+            align-items: center; font-weight: bold;
         }
-        #main-content {
-            flex: 1;
-            overflow-y: auto;
-            position: relative;
-        }
-        .content-panel {
-            display: none;
-            flex-direction: column;
-        }
+        .badge.active { display: flex; }
+        #main-content { flex: 1; overflow-y: auto; position: relative; }
+        .content-panel { display: none; flex-direction: column; }
         .content-panel.active { display: flex; }
 
         /* List Items */
         .list-item {
-            display: flex;
-            align-items: center;
-            padding: 0.8rem 1rem;
-            border-bottom: 1px solid var(--wa-border-color);
-            cursor: pointer;
+            display: flex; align-items: center; padding: 0.8rem 1rem;
+            border-bottom: 1px solid var(--wa-border-color); cursor: pointer;
         }
         .list-item:hover { background-color: #f5f5f5; }
         .item-emoji {
-            font-size: 2rem;
-            margin-right: 1rem;
-            width: 50px;
-            height: 50px;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            background-color: var(--wa-border-color);
-            border-radius: 50%;
+            font-size: 2rem; margin-right: 1rem; width: 50px; height: 50px;
+            display: flex; justify-content: center; align-items: center;
+            background-color: var(--wa-border-color); border-radius: 50%;
         }
-        .item-details { flex: 1; }
+        .item-details { flex: 1; overflow: hidden; }
         .item-name { font-weight: 500; color: var(--wa-text-primary); }
         .item-subtext {
-            color: var(--wa-text-secondary);
-            font-size: 0.9rem;
+            color: var(--wa-text-secondary); font-size: 0.9rem;
+            white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
         }
         .item-actions button {
-            background: var(--wa-button-color);
-            color: white;
-            border: none;
-            padding: 5px 10px;
-            border-radius: 4px;
-            margin-left: 5px;
-            cursor: pointer;
+            background: var(--wa-button-color); color: white; border: none;
+            padding: 5px 10px; border-radius: 4px; margin-left: 5px; cursor: pointer;
         }
         .item-actions button.reject { background: #e91e63; }
 
@@ -243,162 +195,92 @@
             background-image: url("data:image/svg+xml,%3Csvg width='40' height='40' viewBox='0 0 40 40' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='%23bdbdbd' fill-opacity='0.15' fill-rule='evenodd'%3E%3Cpath d='M0 40L40 0H20L0 20M40 40V20L20 40'/%3E%3C/g%3E%3C/svg%3E");
         }
         .chat-header {
-            display: flex;
-            align-items: center;
-            padding: 0.5rem;
-            background-color: var(--wa-header-bg);
-            color: var(--wa-icon-color);
+            display: flex; align-items: center; padding: 0.5rem;
+            background-color: var(--wa-header-bg); color: var(--wa-icon-color);
         }
         .chat-header .item-emoji { font-size: 1.5rem; width: 40px; height: 40px; margin: 0 0.5rem; }
         .chat-header .item-details { flex: 1; }
         .chat-header .item-name { color: var(--wa-icon-color); }
         #chat-messages {
-            flex: 1;
-            padding: 1rem;
-            overflow-y: auto;
-            display: flex;
-            flex-direction: column;
+            flex: 1; padding: 1rem; overflow-y: auto; display: flex; flex-direction: column;
         }
         .message-bubble {
-            max-width: 75%;
-            padding: 8px 12px;
-            border-radius: 8px;
-            margin-bottom: 0.5rem;
-            word-wrap: break-word;
+            max-width: 75%; padding: 8px 12px; border-radius: 8px;
+            margin-bottom: 0.5rem; word-wrap: break-word;
         }
         .message-sent {
-            align-self: flex-end;
-            background-color: var(--wa-message-out-bg);
+            align-self: flex-end; background-color: var(--wa-message-out-bg);
             border-bottom-right-radius: 2px;
         }
         .message-received {
-            align-self: flex-start;
-            background-color: var(--wa-message-in-bg);
+            align-self: flex-start; background-color: var(--wa-message-in-bg);
             border-bottom-left-radius: 2px;
         }
         #chat-input-container {
-            display: flex;
-            align-items: center;
-            padding: 0.5rem;
-            background-color: var(--wa-app-bg);
+            display: flex; align-items: center; padding: 0.5rem;
+            background-color: var(--wa-app-bg); border-top: 1px solid var(--wa-border-color);
         }
         #chat-input {
-            flex: 1;
-            padding: 10px 15px;
-            border: none;
-            border-radius: 20px;
-            margin-right: 0.5rem;
+            flex: 1; padding: 10px 15px; border: none;
+            border-radius: 20px; margin-right: 0.5rem; background: #fff;
         }
         #chat-input:focus { outline: none; }
         #chat-send-btn {
-            background-color: var(--wa-button-color);
-            width: 40px;
-            height: 40px;
-            border-radius: 50%;
+            background-color: var(--wa-button-color); width: 44px; height: 44px;
         }
 
         /* Call Views */
-        .call-view {
-            background-color: #222;
-            z-index: 100;
-        }
-        #remote-video, #remote-audio {
-            position: absolute;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
+        .call-view { background-color: #222; z-index: 100; }
+        #remote-video {
+            position: absolute; top: 0; left: 0; width: 100%;
+            height: 100%; object-fit: cover;
         }
         #local-video {
-            position: absolute;
-            bottom: 20px;
-            right: 20px;
-            width: 100px;
-            height: 150px;
-            border: 2px solid white;
-            border-radius: 8px;
-            box-shadow: 0 2px 5px rgba(0,0,0,0.3);
-            cursor: move;
-            z-index: 110;
+            position: absolute; bottom: 20px; right: 20px; width: 100px;
+            height: 150px; border: 2px solid white; border-radius: 8px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.3); cursor: move; z-index: 110;
         }
         .call-overlay {
-            position: absolute;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
+            position: absolute; top: 0; left: 0; width: 100%; height: 100%;
             background: linear-gradient(to bottom, rgba(0,0,0,0.5), transparent, rgba(0,0,0,0.7));
-            display: flex;
-            flex-direction: column;
-            justify-content: space-between;
-            align-items: center;
-            padding: 2rem;
-            color: white;
+            display: flex; flex-direction: column; justify-content: space-between;
+            align-items: center; padding: 2rem; color: white;
         }
         .caller-info { text-align: center; }
-        .caller-info .item-emoji { font-size: 4rem; width: 100px; height: 100px; margin: 0 auto 1rem; }
+        .caller-info .item-emoji {
+            font-size: 4rem; width: 100px; height: 100px;
+            margin: 0 auto 1rem; background: rgba(255,255,255,0.2);
+        }
         .caller-info .item-name { font-size: 1.5rem; }
+        .call-controls { display: flex; }
         .call-controls button {
-            width: 60px;
-            height: 60px;
-            border-radius: 50%;
-            border: none;
-            cursor: pointer;
+            width: 60px; height: 60px; border-radius: 50%;
+            border: none; cursor: pointer;
         }
         .end-call-btn { background-color: #e91e63; }
-        .accept-call-btn { background-color: #4CAF50; margin-right: 2rem; }
+        .accept-call-btn { background-color: #4CAF50; margin-right: 3rem; }
 
         /* Modals */
         .modal {
-            background-color: rgba(0,0,0,0.5);
-            justify-content: center;
-            align-items: center;
-            z-index: 200;
+            background-color: rgba(0,0,0,0.5); justify-content: center;
+            align-items: center; z-index: 200;
         }
         .modal-content {
-            background-color: white;
-            padding: 2rem;
-            border-radius: 8px;
-            width: 90%;
-            max-width: 400px;
+            background-color: white; padding: 2rem; border-radius: 8px;
+            width: 90%; max-width: 400px; box-shadow: 0 4px 12px var(--wa-shadow);
         }
         .modal-content h2 { margin-bottom: 1rem; color: var(--wa-text-primary); }
         .modal-content input, .modal-content button {
-            width: 100%;
-            padding: 10px;
-            margin-bottom: 1rem;
-            border-radius: 5px;
+            width: 100%; padding: 12px; margin-bottom: 1rem; border-radius: 5px; font-size: 1rem;
         }
         .modal-content input { border: 1px solid var(--wa-border-color); }
         .modal-content button {
-            background: var(--wa-button-color);
-            color: white;
-            border: none;
-            cursor: pointer;
+            background: var(--wa-button-color); color: white;
+            border: none; cursor: pointer;
         }
-
-        #incoming-call-modal .modal-content {
-            text-align: center;
-        }
+        #incoming-call-modal .modal-content { text-align: center; }
         #incoming-call-modal .caller-info .item-emoji {
-            font-size: 3rem;
-            width: 80px;
-            height: 80px;
-            margin: 0 auto 1rem;
-        }
-        
-        .icon-btn {
-            background: none;
-            border: none;
-            cursor: pointer;
-            padding: 5px;
-            color: var(--wa-icon-color);
-        }
-        .icon-btn svg {
-            width: 24px;
-            height: 24px;
-            fill: currentColor;
+            font-size: 3rem; width: 80px; height: 80px; margin: 0 auto 1rem;
         }
     </style>
 </head>
@@ -411,14 +293,14 @@
                 <div id="login-error" class="error-message"></div>
                 <input type="email" id="login-email" placeholder="Email" required>
                 <input type="password" id="login-password" placeholder="Password" required>
-                <button id="login-btn">Log In</button>
+                <button type="submit" id="login-btn">Log In</button>
                 <a id="show-signup">Don't have an account? Sign Up</a>
             </div>
             <div id="signup-form" class="form-container">
                 <div id="signup-error" class="error-message"></div>
                 <input type="email" id="signup-email" placeholder="Email" required>
                 <input type="password" id="signup-password" placeholder="Password" required>
-                <button id="signup-btn">Sign Up</button>
+                <button type="submit" id="signup-btn">Sign Up</button>
                 <a id="show-login">Already have an account? Log In</a>
             </div>
         </div>
@@ -438,9 +320,9 @@
                     </div>
                 </div>
                 <nav class="header-nav">
-                    <div id="nav-home" class="nav-tab active">Chats <span class="badge" style="display: none;"></span></div>
-                    <div id="nav-notifications" class="nav-tab">Updates <span class="badge" style="display: none;"></span></div>
-                    <div id="nav-calls" class="nav-tab">Calls <span class="badge" style="display: none;"></span></div>
+                    <div id="nav-home" class="nav-tab active">Chats <span id="chats-badge" class="badge"></span></div>
+                    <div id="nav-notifications" class="nav-tab">Updates <span id="updates-badge" class="badge"></span></div>
+                    <div id="nav-calls" class="nav-tab">Calls <span id="calls-badge" class="badge"></span></div>
                 </nav>
             </header>
             <main id="main-content">
@@ -523,6 +405,7 @@
         <div id="add-friend-modal" class="modal">
             <div class="modal-content">
                 <h2>Add a Friend</h2>
+                <p id="add-friend-feedback" class="error-message"></p>
                 <input type="text" id="friend-id-input" placeholder="Enter Friend's ID">
                 <button id="send-friend-request-btn">Send Request</button>
             </div>
@@ -531,16 +414,16 @@
         <div id="profile-view-modal" class="modal">
              <div class="modal-content">
                 <h2>Profile & Settings</h2>
-                <div id="user-profile-info"></div>
+                <div id="user-profile-info" style="margin-bottom: 1rem;"></div>
                 <h3>Blocked Users</h3>
-                <div id="blocked-users-list"></div>
-                <button id="logout-btn">Logout</button>
+                <div id="blocked-users-list" style="max-height: 150px; overflow-y: auto; border: 1px solid var(--wa-border-color); padding: 0.5rem; margin-bottom: 1rem;"></div>
+                <button id="logout-btn" style="background-color: #e91e63;">Logout</button>
             </div>
         </div>
 
         <div id="incoming-call-modal" class="modal">
             <div class="modal-content">
-                <h2>Incoming Call</h2>
+                <h2 id="incoming-call-type"></h2>
                 <div class="caller-info" id="incoming-caller-info">
                      <div class="item-emoji"></div>
                      <div class="item-name"></div>
@@ -555,20 +438,29 @@
                 </div>
             </div>
         </div>
+
+        <div id="chat-options-modal" class="modal">
+            <div class="modal-content">
+                <h2>Options</h2>
+                <button id="block-user-btn">Block User</button>
+            </div>
+        </div>
     </div>
     
     <audio id="ringtone" loop src="data:audio/wav;base64,UklGRiQAAABXQVZFZm10IBAAAAABAAEARKwAAIhYAQACABAAZGF0YQAAAAA="></audio>
 
     <!-- Firebase Scripts -->
- // Import the functions you need from the SDKs you need
-import { initializeApp } from "firebase/app";
-import { getAnalytics } from "firebase/analytics";
-// TODO: Add SDKs for Firebase products that you want to use
-// https://firebase.google.com/docs/web/setup#available-libraries
+    <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-app.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-auth.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-database.js"></script>
 
-// Your web app's Firebase configuration
-// For Firebase JS SDK v7.20.0 and later, measurementId is optional
-const firebaseConfig = {
+    <!-- App Logic -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // Part 3: JavaScript Logic
+
+            // --- Firebase Config (Replace with your actual config) ---
+            const firebaseConfig = {
   apiKey: "AIzaSyAsSnCnJp5AqJWGxYhGjPsCJU1J7L0EmLA",
   authDomain: "zoopapp-8220e.firebaseapp.com",
   databaseURL: "https://zoopapp-8220e-default-rtdb.firebaseio.com",
@@ -579,6 +471,677 @@ const firebaseConfig = {
   measurementId: "G-MVQMT0TVSG"
 };
 
+            // --- Initialize Firebase ---
+            firebase.initializeApp(firebaseConfig);
+            const auth = firebase.auth();
+            const db = firebase.database();
+
+            // --- Global State ---
+            let currentUser = null;
+            let currentChatPartner = null;
+            let currentCallData = null;
+            let peerConnection = null;
+            let localStream = null;
+            let remoteStream = null;
+            let userDataListeners = {}; // To detach listeners on logout
+
+            // --- DOM Elements ---
+            const allViews = document.querySelectorAll('.view');
+            const allModals = document.querySelectorAll('.modal');
+            const allNavTabs = document.querySelectorAll('.nav-tab');
+            const allContentPanels = document.querySelectorAll('.content-panel');
+            
+            const ringtone = document.getElementById('ringtone');
+
+            // --- Utility Functions ---
+            const showView = (viewId) => {
+                allViews.forEach(view => view.classList.remove('active'));
+                document.getElementById(viewId).classList.add('active');
+            };
+
+            const showModal = (modalId, show = true) => {
+                const modal = document.getElementById(modalId);
+                if (show) modal.classList.add('active');
+                else modal.classList.remove('active');
+            };
+            
+            const showPanel = (panelId) => {
+                allNavTabs.forEach(tab => tab.classList.remove('active'));
+                allContentPanels.forEach(panel => panel.classList.remove('active'));
+                
+                let navTabId;
+                if (panelId === 'home-content') navTabId = 'nav-home';
+                if (panelId === 'notifications-content') navTabId = 'nav-notifications';
+                if (panelId === 'calls-content') navTabId = 'nav-calls';
+                
+                document.getElementById(navTabId).classList.add('active');
+                document.getElementById(panelId).classList.add('active');
+            };
+
+            // --- Authentication Logic ---
+            auth.onAuthStateChanged(user => {
+                if (user) {
+                    // User is signed in.
+                    const userRef = db.ref(`users/${user.uid}`);
+                    userRef.on('value', snapshot => {
+                        if (snapshot.exists()) {
+                            currentUser = { uid: user.uid, ...snapshot.val() };
+                            initializeAppForUser();
+                            showView('main-view');
+                        } else {
+                            // New user, needs to set up profile.
+                            showModal('profile-setup-modal');
+                        }
+                    });
+                    userDataListeners['userProfile'] = userRef;
+                } else {
+                    // User is signed out.
+                    currentUser = null;
+                    cleanupOnLogout();
+                    showView('auth-view');
+                }
+            });
+
+            const handleSignup = () => {
+                const email = document.getElementById('signup-email').value;
+                const password = document.getElementById('signup-password').value;
+                const errorDiv = document.getElementById('signup-error');
+                auth.createUserWithEmailAndPassword(email, password)
+                    .catch(error => errorDiv.textContent = error.message);
+            };
+
+            const handleLogin = () => {
+                const email = document.getElementById('login-email').value;
+                const password = document.getElementById('login-password').value;
+                const errorDiv = document.getElementById('login-error');
+                auth.signInWithEmailAndPassword(email, password)
+                    .catch(error => errorDiv.textContent = error.message);
+            };
+
+            const handleLogout = () => {
+                auth.signOut();
+            };
+
+            const saveUserProfile = () => {
+                const name = document.getElementById('profile-name-input').value;
+                const emoji = document.getElementById('profile-emoji-input').value;
+                if (name && emoji) {
+                    const userRef = db.ref(`users/${auth.currentUser.uid}`);
+                    userRef.set({
+                        name: name,
+                        emoji: emoji,
+                        id: (Math.random() + 1).toString(36).substring(7) // Simple unique-enough ID
+                    }).then(() => {
+                        showModal('profile-setup-modal', false);
+                    });
+                }
+            };
+            
+            // --- App Initialization ---
+            const initializeAppForUser = () => {
+                listenForFriendRequests();
+                listenForContacts();
+                listenForCalls();
+                listenForUnreadCounts();
+                loadCallLogs();
+            };
+
+            const cleanupOnLogout = () => {
+                // Detach all Firebase listeners to prevent memory leaks
+                Object.values(userDataListeners).forEach(ref => ref.off());
+                userDataListeners = {};
+                // Clear UI
+                ['home-content', 'notifications-content', 'calls-content'].forEach(id => document.getElementById(id).innerHTML = '');
+            };
+
+            // --- Friend & Contact System ---
+            const sendFriendRequest = () => {
+                const friendId = document.getElementById('friend-id-input').value;
+                const feedbackDiv = document.getElementById('add-friend-feedback');
+                if (!friendId) return;
+
+                db.ref('users').orderByChild('id').equalTo(friendId).once('value', snapshot => {
+                    if (snapshot.exists()) {
+                        const [recipientUid, recipientData] = Object.entries(snapshot.val())[0];
+                        if(recipientUid === currentUser.uid) {
+                             feedbackDiv.textContent = "You can't add yourself.";
+                             return;
+                        }
+                        const requestRef = db.ref(`requests/${recipientUid}/${currentUser.uid}`);
+                        requestRef.set({
+                            fromName: currentUser.name,
+                            fromEmoji: currentUser.emoji,
+                            fromUid: currentUser.uid,
+                            timestamp: firebase.database.ServerValue.TIMESTAMP
+                        }).then(() => {
+                            feedbackDiv.textContent = "Friend request sent!";
+                            setTimeout(() => {
+                                showModal('add-friend-modal', false);
+                                feedbackDiv.textContent = '';
+                            }, 1500);
+                        });
+                    } else {
+                        feedbackDiv.textContent = "User not found.";
+                    }
+                });
+            };
+
+            const listenForFriendRequests = () => {
+                const requestsRef = db.ref(`requests/${currentUser.uid}`);
+                requestsRef.on('value', snapshot => {
+                    const requestsContent = document.getElementById('notifications-content');
+                    requestsContent.innerHTML = '';
+                    let requestCount = 0;
+                    if (snapshot.exists()) {
+                        snapshot.forEach(childSnapshot => {
+                            requestCount++;
+                            const request = childSnapshot.val();
+                            const requestEl = createListItem(
+                                request.fromEmoji,
+                                request.fromName,
+                                'Wants to be your friend.',
+                                `
+                                <div class="item-actions">
+                                    <button class="accept-request" data-uid="${request.fromUid}">Accept</button>
+                                    <button class="reject-request reject" data-uid="${request.fromUid}">Reject</button>
+                                </div>
+                                `
+                            );
+                            requestsContent.appendChild(requestEl);
+                        });
+                    }
+                    updateBadge('updates-badge', requestCount);
+                });
+                userDataListeners['friendRequests'] = requestsRef;
+            };
+
+            const acceptFriendRequest = (friendUid) => {
+                db.ref(`users/${friendUid}`).once('value', snapshot => {
+                    if(snapshot.exists()) {
+                        const friendData = snapshot.val();
+                        // Add friend to current user's contacts
+                        db.ref(`contacts/${currentUser.uid}/${friendUid}`).set({
+                            name: friendData.name,
+                            emoji: friendData.emoji
+                        });
+                        // Add current user to friend's contacts
+                        db.ref(`contacts/${friendUid}/${currentUser.uid}`).set({
+                            name: currentUser.name,
+                            emoji: currentUser.emoji
+                        });
+                        // Remove the request
+                        db.ref(`requests/${currentUser.uid}/${friendUid}`).remove();
+                    }
+                });
+            };
+
+            const rejectFriendRequest = (friendUid) => {
+                db.ref(`requests/${currentUser.uid}/${friendUid}`).remove();
+            };
+
+            const listenForContacts = () => {
+                const contactsRef = db.ref(`contacts/${currentUser.uid}`);
+                contactsRef.on('value', snapshot => {
+                    const homeContent = document.getElementById('home-content');
+                    homeContent.innerHTML = '';
+                    if (snapshot.exists()) {
+                        snapshot.forEach(childSnapshot => {
+                            const contactUid = childSnapshot.key;
+                            const contact = childSnapshot.val();
+                             if (currentUser.blocked && currentUser.blocked[contactUid]) {
+                                return; // Skip blocked users
+                            }
+                            const contactEl = createListItem(
+                                contact.emoji,
+                                contact.name,
+                                'Tap to chat'
+                            );
+                            contactEl.addEventListener('click', () => openChat({ ...contact, uid: contactUid }));
+                            homeContent.appendChild(contactEl);
+                        });
+                    } else {
+                        homeContent.innerHTML = '<p style="padding: 1rem; text-align: center;">Add friends to start chatting!</p>';
+                    }
+                });
+                userDataListeners['contacts'] = contactsRef;
+            };
+
+            // --- Messaging ---
+            const openChat = (partner) => {
+                currentChatPartner = partner;
+                document.getElementById('chat-partner-emoji').textContent = partner.emoji;
+                document.getElementById('chat-partner-name').textContent = partner.name;
+                document.getElementById('chat-messages').innerHTML = '';
+                showView('chat-view');
+
+                const chatId = [currentUser.uid, partner.uid].sort().join('_');
+                const messagesRef = db.ref(`messages/${chatId}`).orderByChild('timestamp');
+
+                // Detach previous chat listener if exists
+                if (userDataListeners['currentChat']) {
+                    userDataListeners['currentChat'].off();
+                }
+
+                messagesRef.on('child_added', snapshot => {
+                    const msg = snapshot.val();
+                    const msgEl = document.createElement('div');
+                    msgEl.classList.add('message-bubble');
+                    msgEl.textContent = msg.text;
+                    if (msg.sender === currentUser.uid) {
+                        msgEl.classList.add('message-sent');
+                    } else {
+                        msgEl.classList.add('message-received');
+                    }
+                    const messagesContainer = document.getElementById('chat-messages');
+                    messagesContainer.appendChild(msgEl);
+                    messagesContainer.scrollTop = messagesContainer.scrollHeight;
+                });
+                userDataListeners['currentChat'] = messagesRef;
+                
+                // Reset unread count for this chat
+                db.ref(`unreadCounts/${currentUser.uid}/${partner.uid}`).remove();
+            };
+
+            const sendMessage = () => {
+                const text = document.getElementById('chat-input').value.trim();
+                if (text && currentChatPartner) {
+                    const chatId = [currentUser.uid, currentChatPartner.uid].sort().join('_');
+                    const messagesRef = db.ref(`messages/${chatId}`);
+                    messagesRef.push({
+                        text: text,
+                        sender: currentUser.uid,
+                        recipient: currentChatPartner.uid,
+                        timestamp: firebase.database.ServerValue.TIMESTAMP
+                    });
+                     // Increment unread count for recipient
+                    const unreadRef = db.ref(`unreadCounts/${currentChatPartner.uid}/${currentUser.uid}`);
+                    unreadRef.transaction(currentCount => (currentCount || 0) + 1);
+
+                    document.getElementById('chat-input').value = '';
+                }
+            };
+            
+            const listenForUnreadCounts = () => {
+                const unreadRef = db.ref(`unreadCounts/${currentUser.uid}`);
+                unreadRef.on('value', snapshot => {
+                    let totalUnread = 0;
+                    if(snapshot.exists()) {
+                         snapshot.forEach(child => {
+                             totalUnread += child.val();
+                         });
+                    }
+                    updateBadge('chats-badge', totalUnread);
+                });
+                userDataListeners['unreadCounts'] = unreadRef;
+            };
+
+            // --- WebRTC Calling Logic ---
+            const servers = {
+                iceServers: [
+                    { urls: 'stun:stun.l.google.com:19302' },
+                    { urls: 'stun:stun1.l.google.com:19302' }
+                ]
+            };
+            
+            const startCall = async (calleeUid, isVideo) => {
+                 if (currentUser.blocked && currentUser.blocked[calleeUid]) {
+                    alert("Cannot call a blocked user.");
+                    return;
+                }
+                
+                peerConnection = new RTCPeerConnection(servers);
+                localStream = await navigator.mediaDevices.getUserMedia({ video: isVideo, audio: true });
+                
+                localStream.getTracks().forEach(track => peerConnection.addTrack(track, localStream));
+                
+                const remoteVideo = document.getElementById('remote-video');
+                peerConnection.ontrack = event => {
+                    remoteStream = event.streams[0];
+                    if (isVideo) {
+                        remoteVideo.srcObject = remoteStream;
+                    } else {
+                        document.getElementById('remote-audio').srcObject = remoteStream;
+                    }
+                };
+
+                const callId = db.ref('calls').push().key;
+                const callRef = db.ref(`calls/${calleeUid}/${callId}`);
+                const callerIceCandidatesRef = db.ref(`iceCandidates/${callId}/caller`);
+
+                peerConnection.onicecandidate = event => {
+                    if (event.candidate) {
+                        callerIceCandidatesRef.push(event.candidate.toJSON());
+                    }
+                };
+
+                const offer = await peerConnection.createOffer();
+                await peerConnection.setLocalDescription(offer);
+
+                const callData = {
+                    callId,
+                    callerUid: currentUser.uid,
+                    callerName: currentUser.name,
+                    callerEmoji: currentUser.emoji,
+                    offer: { type: offer.type, sdp: offer.sdp },
+                    isVideo
+                };
+                
+                await callRef.set(callData);
+                
+                // Show the appropriate call view
+                showCallView(isVideo, currentChatPartner);
+
+                // Listen for answer and callee's ICE candidates
+                callRef.on('value', async snapshot => {
+                    const data = snapshot.val();
+                    if (data && data.answer && !peerConnection.currentRemoteDescription) {
+                        const answerDescription = new RTCSessionDescription(data.answer);
+                        await peerConnection.setRemoteDescription(answerDescription);
+                    }
+                });
+                
+                const calleeIceCandidatesRef = db.ref(`iceCandidates/${callId}/callee`);
+                calleeIceCandidatesRef.on('child_added', snapshot => {
+                    const candidate = new RTCIceCandidate(snapshot.val());
+                    peerConnection.addIceCandidate(candidate);
+                });
+                
+                currentCallData = { callId, calleeUid, isVideo };
+                userDataListeners['currentCall'] = callRef;
+                userDataListeners['calleeIceCandidates'] = calleeIceCandidatesRef;
+            };
+
+            const listenForCalls = () => {
+                const incomingCallsRef = db.ref(`calls/${currentUser.uid}`);
+                incomingCallsRef.on('child_added', snapshot => {
+                    const call = snapshot.val();
+                    if (currentUser.blocked && currentUser.blocked[call.callerUid]) {
+                        // Automatically reject calls from blocked users
+                         db.ref(`calls/${currentUser.uid}/${call.callId}`).remove();
+                        return;
+                    }
+                    currentCallData = call;
+                    document.getElementById('incoming-call-type').textContent = `Incoming ${call.isVideo ? 'Video' : 'Voice'} Call`;
+                    document.querySelector('#incoming-caller-info .item-emoji').textContent = call.callerEmoji;
+                    document.querySelector('#incoming-caller-info .item-name').textContent = call.callerName;
+                    showModal('incoming-call-modal');
+                    ringtone.play();
+                });
+                 userDataListeners['incomingCalls'] = incomingCallsRef;
+            };
+
+            const answerCall = async () => {
+                showModal('incoming-call-modal', false);
+                ringtone.pause();
+                
+                peerConnection = new RTCPeerConnection(servers);
+                localStream = await navigator.mediaDevices.getUserMedia({ video: currentCallData.isVideo, audio: true });
+                
+                localStream.getTracks().forEach(track => peerConnection.addTrack(track, localStream));
+
+                peerConnection.ontrack = event => {
+                    remoteStream = event.streams[0];
+                    if (currentCallData.isVideo) {
+                        document.getElementById('remote-video').srcObject = remoteStream;
+                    } else {
+                        document.getElementById('remote-audio').srcObject = remoteStream;
+                    }
+                };
+
+                const callRef = db.ref(`calls/${currentUser.uid}/${currentCallData.callId}`);
+                const calleeIceCandidatesRef = db.ref(`iceCandidates/${currentCallData.callId}/callee`);
+
+                peerConnection.onicecandidate = event => {
+                    if (event.candidate) {
+                        calleeIceCandidatesRef.push(event.candidate.toJSON());
+                    }
+                };
+                
+                await peerConnection.setRemoteDescription(new RTCSessionDescription(currentCallData.offer));
+                const answer = await peerConnection.createAnswer();
+                await peerConnection.setLocalDescription(answer);
+
+                await callRef.update({ answer: { type: answer.type, sdp: answer.sdp } });
+
+                const callerIceCandidatesRef = db.ref(`iceCandidates/${currentCallData.callId}/caller`);
+                callerIceCandidatesRef.on('child_added', snapshot => {
+                    const candidate = new RTCIceCandidate(snapshot.val());
+                    peerConnection.addIceCandidate(candidate);
+                });
+                
+                const partnerInfo = await db.ref(`users/${currentCallData.callerUid}`).once('value').then(s => ({...s.val(), uid: s.key}));
+                showCallView(currentCallData.isVideo, partnerInfo);
+                
+                userDataListeners['callerIceCandidates'] = callerIceCandidatesRef;
+            };
+
+            const rejectCall = () => {
+                showModal('incoming-call-modal', false);
+                ringtone.pause();
+                if(currentCallData) {
+                    db.ref(`calls/${currentUser.uid}/${currentCallData.callId}`).remove();
+                }
+                currentCallData = null;
+            };
+            
+            const endCall = () => {
+                if(peerConnection) {
+                    peerConnection.close();
+                    peerConnection = null;
+                }
+                if(localStream) {
+                    localStream.getTracks().forEach(track => track.stop());
+                    localStream = null;
+                }
+                if(remoteStream) {
+                    remoteStream = null;
+                }
+                
+                if(currentCallData) {
+                    // Log the call
+                    logCall();
+                    // Clean up Firebase
+                    const { callId, calleeUid, callerUid } = currentCallData;
+                    const recipient = calleeUid || callerUid; // Works for both caller and receiver
+                    db.ref(`calls/${currentUser.uid}/${callId}`).remove();
+                    db.ref(`calls/${recipient}/${callId}`).remove();
+                    db.ref(`iceCandidates/${callId}`).remove();
+                }
+
+                showView('main-view');
+                currentCallData = null;
+            };
+            
+            const logCall = () => {
+                const partnerUid = currentCallData.callerUid === currentUser.uid ? currentCallData.calleeUid : currentCallData.callerUid;
+                const partnerName = currentCallData.callerName === currentUser.name ? currentChatPartner?.name : currentCallData.callerName;
+                const callLog = {
+                    partnerUid,
+                    partnerName,
+                    type: currentCallData.isVideo ? 'video' : 'voice',
+                    direction: currentCallData.callerUid === currentUser.uid ? 'outgoing' : 'incoming',
+                    timestamp: firebase.database.ServerValue.TIMESTAMP
+                };
+                 db.ref(`callLogs/${currentUser.uid}`).push(callLog);
+            };
+            
+            const loadCallLogs = () => {
+                const logsRef = db.ref(`callLogs/${currentUser.uid}`).limitToLast(50);
+                logsRef.on('value', snapshot => {
+                    const callsContent = document.getElementById('calls-content');
+                    callsContent.innerHTML = '';
+                    if(snapshot.exists()) {
+                         const logs = [];
+                         snapshot.forEach(child => { logs.push(child.val()) });
+                         logs.reverse().forEach(log => {
+                             const subtext = `${log.direction === 'outgoing' ? 'Made' : 'Received'} a ${log.type} call.`;
+                             const callEl = createListItem(
+                                 log.type === 'video' ? '📹' : '📞',
+                                 log.partnerName,
+                                 subtext
+                             );
+                             callsContent.appendChild(callEl);
+                         });
+                    }
+                });
+                userDataListeners['callLogs'] = logsRef;
+            };
+
+            const showCallView = (isVideo, partner) => {
+                const viewId = isVideo ? 'video-call-view' : 'voice-call-view';
+                const infoId = isVideo ? 'video-caller-info' : 'voice-caller-info';
+                
+                if (isVideo) {
+                    document.getElementById('local-video').srcObject = localStream;
+                }
+                document.querySelector(`#${infoId} .item-emoji`).textContent = partner.emoji;
+                document.querySelector(`#${infoId} .item-name`).textContent = partner.name;
+
+                showView(viewId);
+            };
+
+            // --- User Profile & Blocking ---
+            const showProfileModal = () => {
+                const profileInfo = document.getElementById('user-profile-info');
+                profileInfo.innerHTML = `
+                    <p><strong>Name:</strong> ${currentUser.name}</p>
+                    <p><strong>Emoji:</strong> ${currentUser.emoji}</p>
+                    <p><strong>Your ID:</strong> ${currentUser.id} (Share this with friends)</p>
+                `;
+                loadBlockedUsers();
+                showModal('profile-view-modal');
+            };
+            
+            const blockUser = () => {
+                 if (currentChatPartner) {
+                    db.ref(`users/${currentUser.uid}/blocked/${currentChatPartner.uid}`).set(true).then(() => {
+                         alert(`${currentChatPartner.name} has been blocked.`);
+                         showModal('chat-options-modal', false);
+                         showView('main-view');
+                    });
+                 }
+            };
+            
+            const unblockUser = (uid, name) => {
+                db.ref(`users/${currentUser.uid}/blocked/${uid}`).remove().then(() => {
+                    alert(`${name} has been unblocked.`);
+                    loadBlockedUsers(); // Refresh the list
+                });
+            };
+
+            const loadBlockedUsers = () => {
+                const listEl = document.getElementById('blocked-users-list');
+                listEl.innerHTML = 'Loading...';
+                if (currentUser.blocked) {
+                    listEl.innerHTML = '';
+                    Object.keys(currentUser.blocked).forEach(uid => {
+                        db.ref(`users/${uid}`).once('value', snapshot => {
+                            if(snapshot.exists()){
+                                const userData = snapshot.val();
+                                const item = document.createElement('div');
+                                item.innerHTML = `${userData.name} <button data-uid="${uid}" data-name="${userData.name}" class="unblock-btn">Unblock</button>`;
+                                listEl.appendChild(item);
+                            }
+                        });
+                    });
+                } else {
+                     listEl.innerHTML = 'No blocked users.';
+                }
+            };
+
+            // --- Helper for UI creation ---
+            const createListItem = (emoji, name, subtext, actionsHTML = '') => {
+                const item = document.createElement('div');
+                item.className = 'list-item';
+                item.innerHTML = `
+                    <div class="item-emoji">${emoji}</div>
+                    <div class="item-details">
+                        <div class="item-name">${name}</div>
+                        <div class="item-subtext">${subtext}</div>
+                    </div>
+                    ${actionsHTML}
+                `;
+                return item;
+            };
+            
+            const updateBadge = (badgeId, count) => {
+                const badge = document.getElementById(badgeId);
+                if (count > 0) {
+                    badge.textContent = count;
+                    badge.classList.add('active');
+                } else {
+                    badge.classList.remove('active');
+                }
+            };
+
+            // --- Event Listeners ---
+            // Auth
+            document.getElementById('show-signup').addEventListener('click', () => {
+                document.getElementById('login-form').style.display = 'none';
+                document.getElementById('signup-form').style.display = 'block';
+            });
+            document.getElementById('show-login').addEventListener('click', () => {
+                document.getElementById('signup-form').style.display = 'none';
+                document.getElementById('login-form').style.display = 'block';
+            });
+            document.getElementById('signup-btn').addEventListener('click', handleSignup);
+            document.getElementById('login-btn').addEventListener('click', handleLogin);
+            document.getElementById('logout-btn').addEventListener('click', handleLogout);
+            document.getElementById('save-profile-btn').addEventListener('click', saveUserProfile);
+            
+            // Navigation
+            document.getElementById('nav-home').addEventListener('click', () => showPanel('home-content'));
+            document.getElementById('nav-notifications').addEventListener('click', () => showPanel('notifications-content'));
+            document.getElementById('nav-calls').addEventListener('click', () => showPanel('calls-content'));
+            
+            // Modals & Actions
+            document.getElementById('add-friend-btn').addEventListener('click', () => showModal('add-friend-modal'));
+            document.getElementById('menu-btn').addEventListener('click', showProfileModal);
+            document.getElementById('send-friend-request-btn').addEventListener('click', sendFriendRequest);
+            document.getElementById('chat-back-btn').addEventListener('click', () => showView('main-view'));
+            
+            // Messaging
+            document.getElementById('chat-send-btn').addEventListener('click', sendMessage);
+            document.getElementById('chat-input').addEventListener('keypress', (e) => { if(e.key === 'Enter') sendMessage(); });
+
+            // Friend Requests
+            document.getElementById('notifications-content').addEventListener('click', (e) => {
+                if(e.target.classList.contains('accept-request')) {
+                    acceptFriendRequest(e.target.dataset.uid);
+                }
+                if(e.target.classList.contains('reject-request')) {
+                    rejectFriendRequest(e.target.dataset.uid);
+                }
+            });
+
+            // Calling
+            document.getElementById('voice-call-btn').addEventListener('click', () => startCall(currentChatPartner.uid, false));
+            document.getElementById('video-call-btn').addEventListener('click', () => startCall(currentChatPartner.uid, true));
+            document.getElementById('accept-call-btn').addEventListener('click', answerCall);
+            document.getElementById('reject-call-btn').addEventListener('click', rejectCall);
+            document.getElementById('video-end-call-btn').addEventListener('click', endCall);
+            document.getElementById('voice-end-call-btn').addEventListener('click', endCall);
+            
+            // Blocking
+            document.getElementById('chat-more-btn').addEventListener('click', () => showModal('chat-options-modal'));
+            document.getElementById('block-user-btn').addEventListener('click', blockUser);
+            document.getElementById('blocked-users-list').addEventListener('click', e => {
+                if (e.target.classList.contains('unblock-btn')) {
+                    unblockUser(e.target.dataset.uid, e.target.dataset.name);
+                }
+            });
+
+            // Close modals on outside click
+            allModals.forEach(modal => {
+                modal.addEventListener('click', (e) => {
+                    if (e.target === modal) {
+                        modal.classList.remove('active');
+                        if (modal.id === 'incoming-call-modal') rejectCall(); // Also reject call
+                    }
+                });
+            });
+
+        });
     </script>
 </body>
 </html>
